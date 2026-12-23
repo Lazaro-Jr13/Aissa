@@ -1,0 +1,10 @@
+SITE ROMÂNTICO — AISSA
+
+1. Extraia o ficheiro ZIP.
+2. Envie o conteúdo da pasta Aissa-Surpresa para um repositório GitHub.
+3. Mantenha a pasta "fotos" e os ficheiros index.html, style.css e script.js na mesma estrutura.
+4. Active GitHub Pages nas definições do repositório.
+
+As quatro fotografias enviadas foram incluídas na pasta fotos.
+A página está preparada como mensagem de aniversário, seguindo a estrutura do site de referência.
+Não foi incluída música porque não foi enviado um ficheiro de áudio.
