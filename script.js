@@ -22,20 +22,20 @@ function makeHeart(burst=false){
 setInterval(()=>makeHeart(),850);
 
 
+
 const musicPlayer=document.getElementById('musicPlayer');
-const musicToggle=document.getElementById('musicToggle');
-if(musicPlayer && musicToggle){
-  musicToggle.addEventListener('click',async()=>{
-    try{
-      await musicPlayer.play();
-      musicToggle.textContent='♫';
-      musicToggle.setAttribute('aria-label','Música a tocar');
-      musicToggle.setAttribute('aria-pressed','true');
-      musicToggle.disabled=true;
-      musicToggle.classList.add('is-playing');
-    }catch(error){
-      musicToggle.textContent='▶';
-      musicToggle.setAttribute('aria-label','Tentar tocar música');
-    }
-  });
+if(musicPlayer){
+  let musicStarted=false;
+  const startMusic=()=>{
+    if(musicStarted) return;
+    musicPlayer.play().then(()=>{
+      musicStarted=true;
+      document.removeEventListener('click',startMusic);
+      document.removeEventListener('touchstart',startMusic);
+      document.removeEventListener('keydown',startMusic);
+    }).catch(()=>{});
+  };
+  document.addEventListener('click',startMusic);
+  document.addEventListener('touchstart',startMusic,{passive:true});
+  document.addEventListener('keydown',startMusic);
 }
