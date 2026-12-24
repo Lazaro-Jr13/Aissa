@@ -21,16 +21,21 @@ function makeHeart(burst=false){
 }
 setInterval(()=>makeHeart(),850);
 
+
 const musicPlayer=document.getElementById('musicPlayer');
 const musicToggle=document.getElementById('musicToggle');
 if(musicPlayer && musicToggle){
   musicToggle.addEventListener('click',async()=>{
-    if(musicPlayer.paused){
-      try{await musicPlayer.play();musicToggle.textContent='Ⅱ';musicToggle.setAttribute('aria-label','Pausar música');musicToggle.setAttribute('aria-pressed','true');}
-      catch(error){musicToggle.textContent='↻';musicToggle.setAttribute('aria-label','Tentar tocar música novamente');}
-    }else{
-      musicPlayer.pause();musicToggle.textContent='▶';musicToggle.setAttribute('aria-label','Tocar música');musicToggle.setAttribute('aria-pressed','false');
+    try{
+      await musicPlayer.play();
+      musicToggle.textContent='♫';
+      musicToggle.setAttribute('aria-label','Música a tocar');
+      musicToggle.setAttribute('aria-pressed','true');
+      musicToggle.disabled=true;
+      musicToggle.classList.add('is-playing');
+    }catch(error){
+      musicToggle.textContent='▶';
+      musicToggle.setAttribute('aria-label','Tentar tocar música');
     }
   });
-  musicPlayer.addEventListener('ended',()=>{musicToggle.textContent='▶';musicToggle.setAttribute('aria-pressed','false');});
 }
